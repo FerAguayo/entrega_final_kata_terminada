@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+
+{% block contenido %}
+
+<h3>{{ pelicula.Title }}</h3>
+
+<article>
+    <div class="grid">
+        <div>
+            {% if pelicula.Poster != 'N/A' %}
+            <img src="{{ pelicula.Poster }}" alt="{{ pelicula.Title }}">
+            {% endif %}
+        </div>
+        
+        <div>
+            <p><strong>Año:</strong> {{ pelicula.Year }}</p>
+            <p><strong>Director:</strong> {{ pelicula.Director }}</p>
+            <p><strong>Actores:</strong> {{ pelicula.Actors }}</p>
+            <p><strong>Género:</strong> {{ pelicula.Genre }}</p>
+            
+            {% if calificacion_total > 0 %}
+            <p><strong>Calificación usuarios:</strong> 
+                {% for i in range(1, 6) %}
+                    {% if i <= calificacion_promedio|round %}⭐{% else %}☆{% endif %}
+                {% endfor %}
+                {{ calificacion_promedio }}/5 ({{ calificacion_total }} votos)
+            </p>
+            {% endif %}
+            
+            <p>{{ pelicula.Plot }}</p>
+        </div>
+    </div>
+</article>
+
+<h3>Calificar</h3>
+<article>
+    <form action="/pelicula/{{ pelicula.imdbID }}/calificar" method="POST">
+        <div class="grid">
+            <input type="text" name="persona" placeholder="Tu nombre" required>
+            <select name="calificacion" required>
+                <option value="">Selecciona...</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="1">⭐</option>
+            </select>
+            <button type="submit">Enviar</button>
+        </div>
+    </form>
+</article>
+
+<h3>Comentar</h3>
+<article>
+    <form action="/pelicula/{{ pelicula.imdbID }}/comentar" method="POST">
+        <input type="text" name="persona" placeholder="Tu nombre" required>
+        <textarea name="comentario" placeholder="Tu comentario..." required></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+</article>
+
+<h3>Comentarios</h3>
+{% if comentarios %}
+    {% for c in comentarios %}
+    <article>
+        <strong>{{ c.persona }}</strong> - <small>{{ c.fecha }}</small>
+        <p>{{ c.comentario }}</p>
+    </article>
+    {% endfor %}
+{% else %}
+    <article>
+        <p>No hay comentarios todavía</p>
+    </article>
+{% endif %}
+{% endblock %}

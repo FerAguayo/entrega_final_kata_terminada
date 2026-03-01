@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+
+{% block contenido %}
+<article>
+    <h2>Buscar película</h2>
+    <form action="/buscar" method="GET">
+        <label for="titulo">
+            Título
+            <input type="text" id="titulo" name="titulo" placeholder="Matrix" required>
+        </label>
+        
+        <label for="year">
+            Año (opcional)
+            <input type="number" id="year" name="year" placeholder="2020">
+        </label>
+        
+        <button type="submit">Buscar</button>
+    </form>
+</article>
+{% endblock %}

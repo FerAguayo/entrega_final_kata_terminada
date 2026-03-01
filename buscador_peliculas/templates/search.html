@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+
+{% block contenido %}
+
+<h3>Resultados: {{ titulo }}</h3>
+
+{% if peliculas %}
+<div class="grid">
+    {% for pelicula in peliculas %}
+    <article>
+        {% if pelicula.Poster != 'N/A' %}
+        <img src="{{ pelicula.Poster }}" alt="{{ pelicula.Title }}">
+        {% endif %}
+        
+        <h4>{{ pelicula.Title }}</h4>
+        <p>{{ pelicula.Year }}</p>
+        
+        <footer>
+            <a href="/pelicula/{{ pelicula.imdbID }}" role="button">Ver detalle</a>
+        </footer>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<article>
+    <p>No se encontraron películas</p>
+</article>
+{% endif %}
+{% endblock %}
